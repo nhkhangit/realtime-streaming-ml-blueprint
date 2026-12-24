@@ -17,6 +17,8 @@ flowchart LR
     PySpark -. "Offline Baselines" .-> Scorer
 ```
 
+[Edit this diagram in Geometal](https://tools.geometal.store/mermaid-sandbox#mau=streaming-ml) and add a freshness check between PySpark and the online scorer. What should the scorer do when the baseline is more than a day old?
+
 ## Implemented Modules
 
 - [`window_engine.py`](./src/streaming_ml/rules/window_engine.py): Keyed sliding-window anomaly rules with automatic TTL eviction.
