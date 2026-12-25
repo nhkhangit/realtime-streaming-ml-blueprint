@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .ruff_cache/
 .DS_Store
+target/
+lab/work/
+lab/.env

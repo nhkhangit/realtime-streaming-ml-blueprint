@@ -6,6 +6,10 @@ Reference architecture combining **Apache Flink–style stateful sliding windows
 
 ---
 
+## Can a worker crash change loyalty balances?
+
+[Replay one million orders](lab/README.md) using Kafka, Flink, Spark, MinIO, Iceberg and ClickHouse. Kill a worker and compare every streaming decision with an independent batch reconstruction. The [saved run](lab/evidence/million.json) has 1,031,000 deliveries, 1,000,000 awards and zero missing or unexpected decisions.
+
 ## Dual-Path Streaming & Scoring Architecture
 
 ```mermaid

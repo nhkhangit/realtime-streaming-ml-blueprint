@@ -1,0 +1,42 @@
+{
+  "flink": {
+    "orders": 1000000,
+    "kafka_records": 1031000,
+    "partitions": 4,
+    "parallelism": 2,
+    "checkpoint": "chk-2",
+    "snapshot_records": 67609,
+    "restored_records": 67609,
+    "lag_at_checkpoint_records": 963391,
+    "seconds_to_both_tasks_processing": 5.911,
+    "flink_wall_seconds_including_restart": 21.977,
+    "records_per_second_including_restart": 46912.0,
+    "timestamp_utc": "2026-12-25T11:33:15+00:00"
+  },
+  "spark": {
+    "deliveries": 1031000,
+    "awarded": 1000000,
+    "duplicates": 30000,
+    "conflicts": 1000,
+    "points": 50500000,
+    "high_value_alerts": 11000,
+    "behind_watermark": 402323,
+    "out_of_order": 10628,
+    "max_skew_ms": 11840,
+    "verified_missing": 0,
+    "verified_unexpected": 0,
+    "iceberg_store": "MinIO"
+  },
+  "clickhouse": {
+    "deliveries": 1031000,
+    "distinct_seq": 1031000,
+    "awarded": 1000000,
+    "duplicates": 30000,
+    "conflicts": 1000,
+    "points": 50500000,
+    "high_value_alerts": 11000,
+    "behind_watermark": 402323,
+    "out_of_order": 10628,
+    "max_skew_ms": 11840
+  }
+}

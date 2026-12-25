@@ -23,9 +23,50 @@ jobs:
         run: pip install ruff
 
       - name: Run Ruff check
-        run: ruff check src tests
+        run: ruff check src tests lab
 
       - name: Run streaming & scoring unit tests
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the pinned stream and batch engines
+        run: docker compose build replay
+      - name: Stop Flink, restore both tasks and reconcile all rows
+        env:
+          ORDERS: "30000"
+        run: docker compose up --abort-on-container-exit --exit-code-from replay
+      - name: Check recovery metrics
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+
+          report, = Path("work").glob("*/report.json")
+          result = json.loads(report.read_text())
+          assert result["flink"]["snapshot_records"] == result["flink"]["restored_records"] > 0
+          assert result["spark"]["awarded"] == 30000
+          assert result["spark"]["conflicts"] == 30
+          assert result["spark"]["duplicates"] == 900
+          assert result["clickhouse"]["distinct_seq"] == 30930
+          print(report.read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reconciliation
+          path: lab/work/*/report.json
+          if-no-files-found: error
+      - if: always()
+        run: docker compose down --volumes
