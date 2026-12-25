@@ -26,6 +26,18 @@ flowchart LR
 - [`processor.py`](./src/streaming_ml/pipeline/processor.py): Unified decision pipeline combining rule alerts and ML probability scores.
 - [`dual_path_streaming.md`](./architecture/dual_path_streaming.md): Hot-path vs cold-path feature-store architecture notes.
 
+## When an old payment arrives last
+
+The Python rule engine tracks the newest timestamp per entity. With a 60-second
+window, both `10 → 100 → 110` and `100 → 10 → 110` count two payments at second
+110. An event exactly at second 50 still belongs in that snapshot. Advancing one
+entity never expires another entity's history.
+
+An exact retry of an active event or an expired arrival emits no new rule alert.
+A changed payload for an active ID raises `ValueError`. Deduplication is scoped to
+this in-memory window, so a durable reward ledger must still enforce one award
+per order across restarts. [Regression cases](tests/test_event_time.py)
+
 ## Quick Verification
 
 ```bash
