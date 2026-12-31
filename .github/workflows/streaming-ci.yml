@@ -63,7 +63,7 @@ jobs:
           assert result["clickhouse"]["distinct_seq"] == 30930
           print(report.read_text())
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: reconciliation
           path: lab/work/*/report.json
